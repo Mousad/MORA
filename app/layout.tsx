@@ -1,9 +1,13 @@
+
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "MORA | أناقتك تبدأ من التفاصيل", template: "%s | MORA" },
+  title: {
+    default: "MORA | أناقتك تبدأ من التفاصيل",
+    template: "%s | MORA",
+  },
   description:
     "اكتشفي تشكيلة MORA من الشنط والأحذية النسائية في مصر. أناقتك تبدأ من التفاصيل.",
   openGraph: {
@@ -12,14 +16,19 @@ export const metadata: Metadata = {
     locale: "ar_EG",
     type: "website",
   },
-  icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
+  icons: {
+    icon: "/icon.svg",
+    apple: "/apple-icon.png",
+  },
 };
+
 export const viewport: Viewport = {
   colorScheme: "light",
   themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
 };
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -37,6 +46,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
+
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === "production" && <Analytics />}
